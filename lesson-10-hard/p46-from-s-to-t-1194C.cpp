@@ -20,7 +20,7 @@ int main() {
         }
         if (i < (int)s.size()) { cout << "NO\n"; continue; }
         // 2) الحروف الناقصة متاحة في p؟
-        // الحروف الناقصة = count(t) - count(s)، ولازم تكون متاحة في p
+        // t لازم تتغطى بالكامل من حروف s + حروف p
         int cntT[26] = {}, cntS[26] = {}, cntP[26] = {};
         for (char c : t) cntT[c - 'a']++;
         for (char c : s) cntS[c - 'a']++;

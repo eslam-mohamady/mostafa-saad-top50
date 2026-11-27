@@ -13,6 +13,7 @@
 - **١٣ مسألة سهلة** (مستوى CF 800 على Codeforces).
 - **٣٠ مسألة متوسطة** (CF 900 إلى 1200).
 - **٧ مسائل صعبة** (CF 1300 إلى 1700).
+- **مشروع نهائي** بثلاث نسخ (C++ و PHP و Laravel): لوحة نتايج مسابقة بتجمع اللي اتعلمته في كل الشيت.
 
 كل ملف فيه:
 - رقم المسألة واسمها ورقمها على Codeforces في أول سطر.
@@ -242,6 +243,64 @@ g++ -std=c++17 -O2 p01-watermelon-4A.cpp -o sol
 | `p49-strange-addition-305A.cpp` | Strange Addition | 305A |
 | `p50-stars-drawing-1015E1.cpp` | Stars Drawing | 1015E1 |
 
+## المشروع النهائي (تلات نسخ)
+
+المشروع النهائي هو **لوحة نتايج مسابقة برمجة**: فرق، تسليمات، حلول، جزاءات، وترتيب. موجود بتلات نسخ، والتلاتة بيطلعوا نفس النتيجة رقم برقم:
+
+```
+=== لوحة النتايج ===
+#1 فريق النيل — حل: 2 — الزمن: 62
+#2 فريق الصحراء — حل: 1 — الزمن: 9
+#3 فريق الواحة — حل: 1 — الزمن: 45
+```
+
+### ١. نسخة C++ (الأساسية، ودي اللي ليها علاقة بالشيت)
+
+```
+cd capstone
+g++ -std=c++17 -O2 capstone-scoreboard.cpp -o score
+./score
+```
+
+مش بتاخد أي مدخلات، بتشغّل سيناريو جاهز وتطبع اللوحة على طول.
+
+### ٢. نسخة PHP (نفس المنطق بلغة تانية، اختيارية)
+
+```
+cd capstone-php
+php capstone-scoreboard.php
+```
+
+محتاجة PHP 8 متثبت. لو مش متثبت عندك، خطوات التثبيت بالتفصيل (ويندوز وماك ولينكس) موجودة في ريبو الكورس التاني: https://github.com/eslam-mohamady/problem-solving-php-laravel
+
+### ٣. نسخة Laravel (اختيارية، تطبيق ويب حقيقي)
+
+نفس اللوحة، بس التسليمات والفرق في جداول داتابيز، والحساب في Service، والعرض بـ API. محتاجة Composer وإنترنت أول مرة:
+
+```
+composer create-project laravel/laravel scoreboard-app
+cd scoreboard-app
+php artisan install:api
+```
+
+وبعدين تنسخ ملفات فولدر `capstone-laravel-scoreboard` فوق المشروع بنفس المسارات، وتخلي `DB_CONNECTION=sqlite` في ملف `.env`، وتعمل ملف فاضي اسمه `database/database.sqlite`، وبعدين:
+
+```
+php artisan migrate
+php artisan demo:scoreboard
+php artisan serve
+```
+
+الخطوات كلها والشرح في `capstone-laravel-scoreboard/README.md`.
+
+### ملفات المشروع النهائي
+
+| المكان | إيه اللي فيه |
+|---|---|
+| `capstone/capstone-scoreboard.cpp` | النسخة الأساسية بـ C++ |
+| `capstone-php/capstone-scoreboard.php` | نفس اللوحة بـ PHP نقي |
+| `capstone-laravel-scoreboard/` | نفس اللوحة كتطبيق Laravel: جداول + Service + API |
+
 ## ملاحظات مهمة
 
 - **كل الحلول بـ C++17:** عشان كده لازم `-std=c++17` في أمر الترجمة. من غيرها ممكن تطلعلك أخطاء زي `'auto' changes meaning` أو `structured bindings`.
@@ -249,6 +308,7 @@ g++ -std=c++17 -O2 p01-watermelon-4A.cpp -o sol
 - **الملفات دي حلول كاملة:** مش تمارين ناقصة. عشان تتعلم، جرّب تحل المسألة قبل ما تفتح الملف.
 - **أسماء الملفات فيها رقم Codeforces:** `p01-watermelon-4A.cpp` معناه مسألة ٤ على Codeforces. آخر جزء من الاسم هو الرقم.
 - **الترتيب بالمستوى مش بالدرس:** الفولدرات متقسمة ٨٠٠ / ٩٠٠-١٢٠٠ / ١٣٠٠-١٧٠٠، ابدأ من الأول وامشي بالترتيب.
+- **المشروع النهائي مش محتاج حاجة زيادة** غير المترجم اللي ثبّته فوق. نسخة PHP محتاجة PHP 8، ونسخة Laravel محتاجة Composer (اختيارية).
 - **لو عايز تشتغل على كل المسائل:** تقدر تعمل سكريبت يترجم كل الملفات مرة واحدة:
   ```
   for f in */*.cpp; do g++ -std=c++17 -O2 "$f" -o "${f%.cpp}"; done
